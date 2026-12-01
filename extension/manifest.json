@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Boardwise",
+  "version": "0.1.0",
+  "description": "A free infinite whiteboard with notes, to-do lists, timer, tables and drawing. Everything stays on your device.",
+  "permissions": ["storage", "unlimitedStorage", "contextMenus"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Boardwise",
+    "default_popup": "popup.html"
+  },
+  "chrome_url_overrides": { "newtab": "board.html" },
+  "background": { "service_worker": "service-worker.js" }
+}

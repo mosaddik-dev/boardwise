@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boardwise</title>
+<style>
+  :root{--bg:#fff;--fg:#1c1c1e;--mut:#6b6b72;--line:#e3e3e8;--acc:#3b6cf6}
+  @media (prefers-color-scheme:dark){:root{--bg:#232326;--fg:#ececf0;--mut:#9a9aa3;--line:#3a3a40;--acc:#7b9cff}}
+  body{margin:0;width:260px;padding:16px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+  h1{font-size:15px;margin:0 0 4px}p{margin:0 0 14px;color:var(--mut);font-size:13px}
+  button{width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+</style></head>
+<body><h1>Boardwise</h1><p>Your board opens in a new tab. Data stays on this device.</p>
+<button id="open">Open board</button><script src="popup.js"></script></body></html>

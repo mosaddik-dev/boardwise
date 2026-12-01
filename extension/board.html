@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boardwise</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div id="viewport"><div id="world"><svg id="draw" width="1" height="1"></svg><div id="widgets"></div></div></div>
+
+<div class="pill" id="boardbar">
+  <button id="boardBtn" class="txt" aria-haspopup="true" aria-expanded="false"><span id="boardName">My board</span><svg viewBox="0 0 24 24" class="ic sm"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="pill" id="quickbar">
+  <button id="searchBtn" title="Search (Ctrl+K)" aria-label="Search"><svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button id="calBtn" title="Tasks with due dates" aria-label="Due dates"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
+  <button id="doneBtn" title="Hide completed tasks" aria-label="Toggle completed tasks" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></button>
+</div>
+<div class="pill" id="topright">
+  <button id="themeBtn" title="Theme" aria-label="Toggle theme"><svg viewBox="0 0 24 24" class="ic"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+</div>
+
+<div class="pill vertical" id="sidebar">
+  <button id="exportBtn" title="Export board (JSON)" aria-label="Export board"><svg viewBox="0 0 24 24" class="ic"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v5h14v-5"/></svg></button>
+  <button id="importBtn" title="Import board (JSON)" aria-label="Import board"><svg viewBox="0 0 24 24" class="ic"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg></button>
+  <button id="pngBtn" title="Export drawing as PNG" aria-label="Export PNG"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 9"/></svg></button>
+</div>
+
+<div id="dock">
+  <button class="pill round" id="centerBtn" title="Back to center" aria-label="Back to center"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <div class="pill" id="zoombar">
+    <button id="zoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" class="ic"><path d="M5 12h14"/></svg></button>
+    <button id="zoomLabel" class="txt" title="Reset zoom">100%</button>
+    <button id="zoomIn" aria-label="Zoom in"><svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="pill" id="toolbar" role="toolbar" aria-label="Tools">
+    <button data-tool="select" title="Select (V) — drag to select several, Shift to add" aria-label="Select"><svg viewBox="0 0 24 24" class="ic"><path d="m5 3 14 8-6 2-3 6z"/></svg></button>
+    <button data-tool="hand" title="Move / pan (H)" aria-label="Move"><svg viewBox="0 0 24 24" class="ic"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.7-2.3L4 14.5a1.6 1.6 0 0 1 2.4-2L8 14"/></svg></button>
+    <button data-add="note" title="Add note" aria-label="Add note"><svg viewBox="0 0 24 24" class="ic"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></svg></button>
+    <button data-add="todo" title="Add to-do list" aria-label="Add to-do list"><svg viewBox="0 0 24 24" class="ic"><path d="m3 6 2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M11 20h10"/></svg></button>
+    <button data-add="table" title="Add table" aria-label="Add table"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></button>
+    <button data-add="timer" title="Add timer" aria-label="Add timer"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+    <span class="sep"></span>
+    <button data-tool="pen" title="Pen (P)" aria-label="Pen"><svg viewBox="0 0 24 24" class="ic"><path d="m4 20 1-4L16 5a2.8 2.8 0 0 1 4 4L9 20l-5 0Z"/></svg></button>
+    <button data-tool="eraser" title="Eraser (E)" aria-label="Eraser"><svg viewBox="0 0 24 24" class="ic"><path d="m8 20-4-4 11-11 6 6-8 9H8ZM11 9l5 5"/></svg></button>
+    <span class="sep"></span>
+    <button data-tool="shape" title="Shapes (S)" aria-label="Shapes"><svg viewBox="0 0 24 24" class="ic"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></button>
+    <button data-add="text" title="Free text (T)" aria-label="Free text"><svg viewBox="0 0 24 24" class="ic"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
+    <span class="sep"></span>
+    <button id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" class="ic"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24" class="ic"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button id="histBtn" title="Version history" aria-label="History"><svg viewBox="0 0 24 24" class="ic"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></button>
+    <span class="sep"></span>
+    <button id="clearBtn" title="Clear board" aria-label="Clear board"><svg viewBox="0 0 24 24" class="ic"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  </div>
+</div>
+
+<div class="pill tray" id="tray" hidden></div>
+<div class="menu" id="menu" hidden></div>
+<div class="panel" id="panel" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileJson" accept="application/json,.json" hidden>
+<input type="file" id="fileImg" accept="image/*" hidden>
+<script src="board.js"></script>
+<script src="features.js"></script>
+</body></html>
